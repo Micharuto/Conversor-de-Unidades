@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Conversor de Unidades — Completo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <h1>Conversor de Unidades — Completo</h1>
+      <p class="subtitle">Várias categorias, histórico, taxas de câmbio e ajustes de precisão</p>
+    </header>
+
+    <section class="controls">
+      <div class="row">
+        <label for="category">Categoria</label>
+        <select id="category"></select>
+      </div>
+
+      <div class="row two">
+        <div>
+          <label for="fromUnit">De</label>
+          <select id="fromUnit"></select>
+        </div>
+        <div>
+          <label for="toUnit">Para</label>
+          <select id="toUnit"></select>
+        </div>
+      </div>
+
+      <div class="row amount">
+        <input id="valueInput" type="number" step="any" placeholder="Valor a converter" />
+        <button id="swapBtn" title="Trocar unidades">⇄</button>
+      </div>
+
+      <div class="row actions">
+        <label for="precision">Casas decimais: <span id="precLabel">4</span></label>
+        <input id="precision" type="range" min="0" max="10" value="4" />
+        <button id="convertBtn" class="primary">Converter</button>
+        <button id="copyBtn">Copiar</button>
+      </div>
+
+      <div class="row currency-note" id="currencyNote" hidden>
+        <small>
+          Taxas de câmbio: <button id="manageRates">Gerenciar taxas</button>
+        </small>
+      </div>
+    </section>
+
+    <section class="result">
+      <h2>Resultado</h2>
+      <div id="resultBox">—</div>
+      <div id="explain" class="explain"></div>
+    </section>
+
+    <section class="history">
+      <h3>Histórico</h3>
+      <ul id="historyList"></ul>
+      <div class="hist-controls">
+        <button id="clearHistory">Limpar histórico</button>
+        <button id="resetRates">Resetar taxas (câmbio)</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Feito por você — pronto para GitHub Pages</small>
+    </footer>
+  </main>
+
+  <!-- Modal simples para gerenciar taxas -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h4>Gerenciar taxas de câmbio</h4>
+      <p>Insira a taxa de 1 unidade da moeda base (ex: BRL) para 1 unidade da moeda alvo. Valores >0.</p>
+      <div id="ratesList"></div>
+      <div class="modal-actions">
+        <button id="closeModal">Fechar</button>
+        <button id="saveRates" class="primary">Salvar taxas</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
