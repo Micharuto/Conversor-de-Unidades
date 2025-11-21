@@ -1,0 +1,116 @@
+:root{
+  --bg: #0b1220;
+  --card: #071022;
+  --accent: #06b6d4;
+  --accent-2: #7c3aed;
+  --muted: #9fb0c6;
+  --glass: rgba(255,255,255,0.03);
+  --radius: 12px;
+  --accent-strong: #00d4ff;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg, #041027, #071022 120%);
+  color: #e6eef8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+
+.container{
+  width:100%;
+  max-width:980px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius);
+  padding:20px;
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.top h1{margin:0;font-size:22px}
+.subtitle{color:var(--muted);margin:6px 0 12px;font-size:13px}
+
+.controls{
+  display:grid;
+  gap:12px;
+  padding:12px;
+  background:var(--glass);
+  border-radius:10px;
+  margin-bottom:14px;
+}
+
+.row{display:flex;gap:10px;align-items:center}
+.row label{min-width:64px;color:var(--muted);font-weight:700}
+.row select, .row input[type="number"]{
+  flex:1;
+  padding:10px;
+  border-radius:8px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:inherit;
+  font-weight:600;
+}
+
+.row.two{gap:12px}
+.row.two > div{flex:1}
+
+.amount{display:flex;gap:8px;align-items:center}
+#valueInput{flex:1;padding:12px;font-size:16px}
+#swapBtn{padding:10px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#precision{width:160px}
+.primary{background:linear-gradient(90deg,var(--accent-2),var(--accent));border:none;color:white;padding:10px 12px;border-radius:8px;cursor:pointer}
+#copyBtn{padding:10px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.05);cursor:pointer}
+
+.result{
+  margin-top:10px;
+  padding:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+  border-radius:10px;
+}
+.result h2{margin:0 0 8px 0;font-size:16px}
+#resultBox{
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:20px;
+  color:var(--accent-strong);
+}
+
+.explain{color:var(--muted);font-size:13px;margin-top:6px}
+
+.history{
+  margin-top:12px;
+  padding:12px;
+  background:var(--glass);
+  border-radius:10px;
+}
+.history h3{margin:0 0 8px 0}
+#historyList{list-style:none;padding:0;margin:0;max-height:180px;overflow:auto}
+#historyList li{padding:8px;border-radius:8px;margin-bottom:6px;background:rgba(255,255,255,0.01);display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.hist-controls{display:flex;gap:8px;margin-top:8px}
+
+.footer{margin-top:12px;text-align:center;color:var(--muted);font-size:13px}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);padding:24px;visibility:hidden;opacity:0;transition:all .18s}
+.modal[aria-hidden="false"]{visibility:visible;opacity:1}
+.modal-content{width:100%;max-width:680px;background:linear-gradient(180deg,#03111a,#081226);padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+.modal-content h4{margin:0 0 8px 0}
+#ratesList{display:grid;gap:8px;max-height:300px;overflow:auto;margin:8px 0 12px}
+.rate-row{display:flex;gap:8px;align-items:center}
+.rate-row label{min-width:80px;color:var(--muted)}
+.rate-row input{flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04)}
+
+@media (max-width:720px){
+  .actions{flex-direction:column;align-items:stretch}
+  #precision{width:100%}
+}
